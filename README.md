@@ -2,9 +2,12 @@
 
 A native Kotlin / Material 3 screen orientation manager modeled after **Screen Rotation Control**, built to force screen rotation in **any direction**—including **Reverse Portrait (180° upside-down)** and **4-Way Auto-Rotate**—across apps that normally lock their orientation.
 
-## Download APK
+## Direct Download (`v1.0.0`, `targetSdk 35`, `minSdk 26`)
 
-- Download **`RotationControl-v1.0.0.apk`** from the [v1.0.0 Release](https://github.com/PunitPitaliya/rotation-control/releases/tag/v1.0.0) (5.7 MB, Android 8.0+ / API 26–35, signed v2).
+- **Android APK (`6,996,845` bytes):**
+  https://raw.githubusercontent.com/PunitPitaliya/rotation-control/main/downloads/rotation-control.apk
+  SHA-256: `92ff94d3ae26821f09d41d87bab06b5e80bcb286ef72ae0a7cc21fa97761aaff`
+- Also linked on the [v1.0.0 Release page](https://github.com/PunitPitaliya/rotation-control/releases/tag/v1.0.0).
 - Or build locally to `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Features
