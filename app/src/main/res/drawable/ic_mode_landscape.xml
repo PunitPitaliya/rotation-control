@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Horizontal phone with left speaker bar and right arrow -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M2,7c0,-1.1 0.9,-2 2,-2h16c1.1,0 2,0.9 2,2v10c0,1.1 -0.9,2 -2,2H4c-1.1,0 -2,-0.9 -2,-2V7zM4,7v10h16V7H4z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M5.2,10h1.4v4H5.2z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16,12l-3.5,-3.5v2.25H8.5v2.5h4v2.25L16,12z" />
+</vector>

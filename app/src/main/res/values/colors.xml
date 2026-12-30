@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- Brand & Accents -->
+    <color name="accent_primary">#2563EB</color>
+    <color name="accent_primary_dark">#1D4ED8</color>
+    <color name="accent_primary_container">#DBEAFE</color>
+    <color name="accent_on_primary_container">#1E3A8A</color>
+
+    <color name="guard_active">#059669</color>
+    <color name="guard_active_container">#D1FAE5</color>
+    <color name="guard_on_container">#065F46</color>
+
+    <color name="status_warning">#D97706</color>
+    <color name="status_warning_container">#FEF3C7</color>
+    <color name="status_warning_text">#92400E</color>
+
+    <color name="status_error">#DC2626</color>
+    <color name="status_success">#059669</color>
+
+    <!-- Surfaces & Text (Light) -->
+    <color name="bg_screen">#F4F6FA</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="bg_card_selected">#EFF6FF</color>
+    <color name="stroke_subtle">#E2E8F0</color>
+    <color name="stroke_selected">#2563EB</color>
+
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color>
+    <color name="text_tertiary">#64748B</color>
+
+    <!-- Notification & Bubble -->
+    <color name="notif_icon_idle">#334155</color>
+    <color name="notif_btn_idle_bg">#E2E8F0</color>
+    <color name="bubble_bg">#FFFFFF</color>
+    <color name="bubble_icon_idle">#334155</color>
+    <color name="bubble_btn_idle_bg">#F1F5F9</color>
+
+    <!-- Phone Preview -->
+    <color name="phone_body">#1E293B</color>
+    <color name="phone_screen">#EFF6FF</color>
+    <color name="phone_screen_active">#DBEAFE</color>
+    <color name="phone_notch">#3B82F6</color>
+    <color name="phone_accent">#2563EB</color>
+    <color name="launcher_bg">#2563EB</color>
+</resources>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="4dp"
+    android:paddingEnd="4dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <ImageButton
+        android:id="@+id/notif_btn_guard"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="4dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_notif_btn_guard_active"
+        android:contentDescription="@string/guard_title"
+        android:padding="9dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_guard_on" />
+
+    <ImageButton
+        android:id="@+id/notif_btn_auto"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="4dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_notif_btn_idle"
+        android:contentDescription="@string/mode_auto_full"
+        android:padding="9dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_mode_auto_full" />
+
+    <ImageButton
+        android:id="@+id/notif_btn_portrait"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="4dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_notif_btn_idle"
+        android:contentDescription="@string/mode_portrait"
+        android:padding="9dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_mode_portrait" />
+
+    <ImageButton
+        android:id="@+id/notif_btn_reverse_portrait"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="4dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_notif_btn_idle"
+        android:contentDescription="@string/mode_reverse_portrait"
+        android:padding="9dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_mode_reverse_portrait" />
+
+    <ImageButton
+        android:id="@+id/notif_btn_landscape"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="4dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_notif_btn_idle"
+        android:contentDescription="@string/mode_landscape"
+        android:padding="9dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_mode_landscape" />
+
+    <ImageButton
+        android:id="@+id/notif_btn_reverse_landscape"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="4dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_notif_btn_idle"
+        android:contentDescription="@string/mode_reverse_landscape"
+        android:padding="9dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_mode_reverse_landscape" />
+
+    <ImageButton
+        android:id="@+id/notif_btn_stop"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_weight="1"
+        android:background="@drawable/bg_notif_btn_idle"
+        android:contentDescription="@string/action_stop"
+        android:padding="9dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_power_stop" />
+
+</LinearLayout>

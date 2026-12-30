@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rotation Control</string>
+    <string name="app_tagline">Force 4-way rotation &amp; reverse portrait</string>
+
+    <string name="tile_label">Rotation</string>
+    <string name="tile_subtitle_off">Off</string>
+
+    <string name="notification_channel_name">Rotation Controls</string>
+    <string name="notification_channel_desc">Shows quick orientation buttons including reverse portrait in your notification shade.</string>
+
+    <!-- Modes -->
+    <string name="mode_auto_full">Auto (4-Way)</string>
+    <string name="mode_auto_full_desc">All 4 sides incl. 180°</string>
+    <string name="mode_auto_full_short">Auto 4-Way</string>
+
+    <string name="mode_locked">Lock Current</string>
+    <string name="mode_locked_desc">Freeze current angle</string>
+    <string name="mode_locked_short">Locked</string>
+
+    <string name="mode_portrait">Portrait</string>
+    <string name="mode_portrait_desc">Upright (0°)</string>
+    <string name="mode_portrait_short">Portrait</string>
+
+    <string name="mode_reverse_portrait">Rev. Portrait</string>
+    <string name="mode_reverse_portrait_desc">Upside-down (180°)</string>
+    <string name="mode_reverse_portrait_short">Rev. Portrait</string>
+
+    <string name="mode_sensor_portrait">Sensor Portrait</string>
+    <string name="mode_sensor_portrait_desc">0° / 180° via sensor</string>
+    <string name="mode_sensor_portrait_short">S. Portrait</string>
+
+    <string name="mode_landscape">Landscape</string>
+    <string name="mode_landscape_desc">Horizontal (90°)</string>
+    <string name="mode_landscape_short">Landscape</string>
+
+    <string name="mode_reverse_landscape">Rev. Landscape</string>
+    <string name="mode_reverse_landscape_desc">Opposite (270°)</string>
+    <string name="mode_reverse_landscape_short">Rev. Land.</string>
+
+    <string name="mode_sensor_landscape">Sensor Landscape</string>
+    <string name="mode_sensor_landscape_desc">90° / 270° via sensor</string>
+    <string name="mode_sensor_landscape_short">S. Land.</string>
+
+    <!-- Controls & Labels -->
+    <string name="service_active">Active</string>
+    <string name="service_paused">Stopped</string>
+    <string name="action_stop">Stop</string>
+    <string name="guard_on_short">Guard ON</string>
+    <string name="guard_off_short">Guard OFF</string>
+    <string name="guard_title">Guard Mode (Force Over Apps)</string>
+    <string name="guard_desc">Overrides apps that lock portrait or block upside-down rotation. Pause Guard temporarily if Android disables the APK \"Install\" button.</string>
+
+    <string name="section_permissions">Setup Permissions</string>
+    <string name="section_modes">Orientation Modes</string>
+    <string name="section_options">Behavior &amp; Quick Access</string>
+    <string name="section_diagnostics">Live Sensor &amp; Quick Test</string>
+    <string name="section_tips">Compatibility Tips</string>
+
+    <string name="perm_overlay_title">Display over other apps</string>
+    <string name="perm_overlay_desc">Required to force reverse portrait &amp; lock apps</string>
+    <string name="perm_write_title">Modify system settings</string>
+    <string name="perm_write_desc">Recommended to sync system auto-rotate</string>
+    <string name="perm_notif_title">Notifications</string>
+    <string name="perm_notif_desc">Shows orientation bar in notification shade</string>
+    <string name="perm_battery_title">Unrestricted battery</string>
+    <string name="perm_battery_desc">Prevents OEMs from stopping rotation service</string>
+    <string name="btn_grant">Allow</string>
+    <string name="btn_granted">Granted</string>
+
+    <string name="opt_boot_title">Start on boot</string>
+    <string name="opt_boot_desc">Restore rotation control after phone restart</string>
+    <string name="opt_sync_title">Sync system auto-rotate</string>
+    <string name="opt_sync_desc">Update Android rotation setting alongside overlay</string>
+    <string name="opt_restore_title">Restore on stop</string>
+    <string name="opt_restore_desc">Return previous system auto-rotate when stopped</string>
+    <string name="opt_notif_title">Notification bar controls</string>
+    <string name="opt_notif_desc">Show quick 1-tap mode icons in the shade</string>
+    <string name="opt_bubble_title">Floating quick bubble</string>
+    <string name="opt_bubble_desc">Draggable mini-pill to switch modes anywhere</string>
+    <string name="btn_add_qs_tile">Add Quick Settings Tile</string>
+
+    <string name="btn_test_reverse">Test 180° Reverse</string>
+    <string name="btn_reset_auto">Reset Auto 4-Way</string>
+
+    <string name="tips_body">• Reverse Portrait works on almost all apps (YouTube, Chrome, Instagram, readers, games) when Guard Mode is ON.\n• If an APK \"Install\" button or system permission popup refuses taps, toggle Guard OFF from the notification bar temporarily.\n• Some home launchers disable landscape or 180° icons internally, though most modern launchers rotate smoothly.\n• On Xiaomi/MIUI, Samsung, OnePlus, or Vivo devices, disable battery optimization for reliable background rotation.</string>
+</resources>
