@@ -15,6 +15,42 @@ import androidx.core.content.ContextCompat
 
 object PermissionHelper {
 
+    enum class PermissionStep {
+        NOTIFICATIONS,
+        OVERLAY,
+        WRITE_SETTINGS,
+        BATTERY
+    }
+
+    /**
+     * Returns missing permissions in optimal user-prompt order:
+     * in-app runtime dialog first, then required overlay toggle, then companion toggles.
+     */
+    fun getMissingSteps(
+        hasNotifications: Boolean,
+        canDrawOverlays: Boolean,
+        canWriteSettings: Boolean,
+        ignoringBattery: Boolean,
+        needsRuntimeNotificationPrompt: Boolean
+    ): List<PermissionStep> = buildList {
+        if (needsRuntimeNotificationPrompt && !hasNotifications) add(PermissionStep.NOTIFICATIONS)
+        if (!canDrawOverlays) add(PermissionStep.OVERLAY)
+        if (!canWriteSettings) add(PermissionStep.WRITE_SETTINGS)
+        if (!ignoringBattery) add(PermissionStep.BATTERY)
+    }
+
+    fun getMissingSteps(context: Context): List<PermissionStep> {
+        return getMissingSteps(
+            hasNotifications = hasNotificationPermission(context),
+            canDrawOverlays = canDrawOverlays(context),
+            canWriteSettings = canWriteSettings(context),
+            ignoringBattery = isIgnoringBatteryOptimizations(context),
+            needsRuntimeNotificationPrompt = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        )
+    }
+
+    fun hasAllPermissions(context: Context): Boolean = getMissingSteps(context).isEmpty()
+
     fun canDrawOverlays(context: Context): Boolean {
         return Settings.canDrawOverlays(context)
     }

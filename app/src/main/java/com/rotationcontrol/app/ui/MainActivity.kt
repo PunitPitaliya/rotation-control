@@ -15,6 +15,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.rotationcontrol.app.R
 import com.rotationcontrol.app.data.RotationMode
 import com.rotationcontrol.app.data.RotationPrefs
@@ -23,6 +24,7 @@ import com.rotationcontrol.app.databinding.ItemRotationModeBinding
 import com.rotationcontrol.app.service.RotationService
 import com.rotationcontrol.app.service.RotationTileService
 import com.rotationcontrol.app.util.PermissionHelper
+import com.rotationcontrol.app.util.PermissionHelper.PermissionStep
 import com.rotationcontrol.app.util.SystemRotationHelper
 
 class MainActivity : AppCompatActivity() {
@@ -35,6 +37,12 @@ class MainActivity : AppCompatActivity() {
     private var suppressSwitchCallbacks = false
     private var lastSensorLabelUpdate = 0L
 
+    // Guided sequential permission setup state
+    private var isRunningPermissionSetup = false
+    private var waitingForSettingsReturn = false
+    private var autoStartServiceAfterSetup = false
+    private val attemptedSteps = mutableSetOf<PermissionStep>()
+
     private val prefsListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
         runOnUiThread { renderState() }
     }
@@ -45,6 +53,9 @@ class MainActivity : AppCompatActivity() {
         renderPermissions()
         if (granted) {
             RotationService.refreshIfRunning(this)
+        }
+        if (isRunningPermissionSetup) {
+            binding.root.post { advancePermissionSetup() }
         }
     }
 
@@ -70,6 +81,7 @@ class MainActivity : AppCompatActivity() {
         setupSensorDiagnostics()
         renderPermissions()
         renderState()
+        maybeShowFirstLaunchPermissionPrompt()
     }
 
     override fun onResume() {
@@ -79,6 +91,11 @@ class MainActivity : AppCompatActivity() {
         renderState()
         updateDisplayRotationLabel()
         orientationListener?.enable()
+
+        if (isRunningPermissionSetup && waitingForSettingsReturn) {
+            waitingForSettingsReturn = false
+            binding.root.post { advancePermissionSetup() }
+        }
     }
 
     override fun onPause() {
@@ -109,12 +126,8 @@ class MainActivity : AppCompatActivity() {
             if (suppressSwitchCallbacks) return@setOnCheckedChangeListener
             if (isChecked) {
                 if (!PermissionHelper.canDrawOverlays(this)) {
-                    Toast.makeText(
-                        this,
-                        "Grant \"Display over other apps\" to force rotation across apps",
-                        Toast.LENGTH_LONG
-                    ).show()
-                    PermissionHelper.openOverlayPermissionSettings(this)
+                    startPermissionSetupFlow(autoStartAfter = true)
+                    return@setOnCheckedChangeListener
                 }
                 RotationService.start(this)
             } else {
@@ -200,6 +213,9 @@ class MainActivity : AppCompatActivity() {
         binding.btnPermBattery.setOnClickListener {
             PermissionHelper.requestIgnoreBatteryOptimizations(this)
         }
+        binding.btnEnableAllPerms.setOnClickListener {
+            startPermissionSetupFlow(autoStartAfter = prefs.serviceEnabled)
+        }
 
         // Quick Settings tile request (Android 13+)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -220,19 +236,113 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun selectMode(mode: RotationMode) {
-        if (!PermissionHelper.canDrawOverlays(this)) {
+    private fun maybeShowFirstLaunchPermissionPrompt() {
+        if (prefs.hasPromptedPermissionSetup) return
+        val missing = PermissionHelper.getMissingSteps(this)
+        if (missing.isEmpty()) {
+            prefs.hasPromptedPermissionSetup = true
+            return
+        }
+        prefs.hasPromptedPermissionSetup = true
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.perm_setup_title)
+            .setMessage(R.string.perm_setup_message)
+            .setCancelable(true)
+            .setPositiveButton(R.string.perm_setup_start) { _, _ ->
+                startPermissionSetupFlow(autoStartAfter = true)
+            }
+            .setNegativeButton(R.string.perm_setup_later, null)
+            .show()
+    }
+
+    private fun startPermissionSetupFlow(autoStartAfter: Boolean) {
+        val missing = PermissionHelper.getMissingSteps(this)
+        if (missing.isEmpty()) {
+            Toast.makeText(this, R.string.perm_setup_done_all, Toast.LENGTH_SHORT).show()
+            if (autoStartAfter) {
+                RotationService.start(this)
+            }
+            return
+        }
+        isRunningPermissionSetup = true
+        waitingForSettingsReturn = false
+        autoStartServiceAfterSetup = autoStartAfter
+        attemptedSteps.clear()
+        advancePermissionSetup()
+    }
+
+    private fun advancePermissionSetup() {
+        if (!isRunningPermissionSetup) return
+        val nextStep = PermissionHelper.getMissingSteps(this)
+            .firstOrNull { it !in attemptedSteps }
+
+        if (nextStep == null) {
+            isRunningPermissionSetup = false
+            waitingForSettingsReturn = false
+            val allGranted = PermissionHelper.hasAllPermissions(this)
             Toast.makeText(
                 this,
-                "Allow \"Display over other apps\" first so ${getString(mode.shortLabelRes)} works over every app",
+                if (allGranted) R.string.perm_setup_done_all else R.string.perm_setup_done_partial,
                 Toast.LENGTH_LONG
             ).show()
-            PermissionHelper.openOverlayPermissionSettings(this)
+            if (autoStartServiceAfterSetup &&
+                (PermissionHelper.canDrawOverlays(this) || PermissionHelper.canWriteSettings(this))
+            ) {
+                RotationService.start(this)
+            }
+            autoStartServiceAfterSetup = false
+            renderPermissions()
+            renderState()
+            return
         }
+
+        attemptedSteps.add(nextStep)
+        when (nextStep) {
+            PermissionStep.NOTIFICATIONS -> {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else {
+                    advancePermissionSetup()
+                }
+            }
+
+            PermissionStep.OVERLAY -> {
+                Toast.makeText(
+                    this,
+                    "Enable \"Display over other apps\" then press Back",
+                    Toast.LENGTH_SHORT
+                ).show()
+                waitingForSettingsReturn = true
+                PermissionHelper.openOverlayPermissionSettings(this)
+            }
+
+            PermissionStep.WRITE_SETTINGS -> {
+                Toast.makeText(
+                    this,
+                    "Enable \"Modify system settings\" then press Back",
+                    Toast.LENGTH_SHORT
+                ).show()
+                waitingForSettingsReturn = true
+                PermissionHelper.openWriteSettingsPermission(this)
+            }
+
+            PermissionStep.BATTERY -> {
+                waitingForSettingsReturn = true
+                PermissionHelper.requestIgnoreBatteryOptimizations(this)
+            }
+        }
+    }
+
+    private fun selectMode(mode: RotationMode) {
         if (mode == RotationMode.LOCKED) {
             prefs.lockedSurfaceRotation = SystemRotationHelper.getCurrentSurfaceRotation(this)
         }
         prefs.selectedMode = mode
+        if (!PermissionHelper.canDrawOverlays(this)) {
+            startPermissionSetupFlow(autoStartAfter = true)
+            renderState()
+            return
+        }
         prefs.serviceEnabled = true
         RotationService.setMode(this, mode)
         renderState()
@@ -291,6 +401,9 @@ class MainActivity : AppCompatActivity() {
         val showNotifRow = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU || !notifOk
         binding.rowPermNotif.visibility = if (showNotifRow) View.VISIBLE else View.GONE
         binding.dividerNotifPerm.visibility = if (showNotifRow) View.VISIBLE else View.GONE
+
+        val missingAny = PermissionHelper.getMissingSteps(this).isNotEmpty()
+        binding.btnEnableAllPerms.visibility = if (missingAny) View.VISIBLE else View.GONE
     }
 
     private fun stylePermissionButton(

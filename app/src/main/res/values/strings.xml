@@ -67,6 +67,13 @@
     <string name="perm_battery_desc">Prevents OEMs from stopping rotation service</string>
     <string name="btn_grant">Allow</string>
     <string name="btn_granted">Granted</string>
+    <string name="btn_enable_all_perms">Enable All Permissions</string>
+    <string name="perm_setup_title">Quick Permission Setup</string>
+    <string name="perm_setup_message">Rotation Control will ask for each needed permission one by one:\n\n• Notifications — shows quick rotation buttons in your shade.\n• Display over other apps — required to force Reverse Portrait (180°) over any app.\n• Modify system settings — syncs Android auto-rotate.\n• Unrestricted battery — keeps the service running reliably.\n\nAndroid requires special permissions to be toggled on their own system screens—just tap Allow and press Back to continue automatically.</string>
+    <string name="perm_setup_start">Start Setup</string>
+    <string name="perm_setup_later">Later</string>
+    <string name="perm_setup_done_all">All permissions enabled! Rotation Control is ready.</string>
+    <string name="perm_setup_done_partial">Setup finished. You can enable any skipped permission anytime below.</string>
 
     <string name="opt_boot_title">Start on boot</string>
     <string name="opt_boot_desc">Restore rotation control after phone restart</string>

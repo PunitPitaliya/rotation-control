@@ -3,6 +3,8 @@ package com.rotationcontrol.app
 import android.content.pm.ActivityInfo
 import android.view.Surface
 import com.rotationcontrol.app.data.RotationMode
+import com.rotationcontrol.app.util.PermissionHelper
+import com.rotationcontrol.app.util.PermissionHelper.PermissionStep
 import com.rotationcontrol.app.util.SystemRotationHelper
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -71,5 +73,43 @@ class RotationModeTest {
         assertEquals("180° (Reverse Portrait)", SystemRotationHelper.describeSensorAngle(180))
         assertEquals("270° (Landscape)", SystemRotationHelper.describeSensorAngle(270))
         assertEquals("Flat / unknown", SystemRotationHelper.describeSensorAngle(-1))
+    }
+
+    @Test
+    fun missingPermissionQueueOrdersRuntimeDialogFirstAndSkipsGranted() {
+        val allMissing = PermissionHelper.getMissingSteps(
+            hasNotifications = false,
+            canDrawOverlays = false,
+            canWriteSettings = false,
+            ignoringBattery = false,
+            needsRuntimeNotificationPrompt = true
+        )
+        assertEquals(
+            listOf(
+                PermissionStep.NOTIFICATIONS,
+                PermissionStep.OVERLAY,
+                PermissionStep.WRITE_SETTINGS,
+                PermissionStep.BATTERY
+            ),
+            allMissing
+        )
+
+        val partialPreAndroid13 = PermissionHelper.getMissingSteps(
+            hasNotifications = false,
+            canDrawOverlays = true,
+            canWriteSettings = false,
+            ignoringBattery = true,
+            needsRuntimeNotificationPrompt = false
+        )
+        assertEquals(listOf(PermissionStep.WRITE_SETTINGS), partialPreAndroid13)
+
+        val noneMissing = PermissionHelper.getMissingSteps(
+            hasNotifications = true,
+            canDrawOverlays = true,
+            canWriteSettings = true,
+            ignoringBattery = true,
+            needsRuntimeNotificationPrompt = true
+        )
+        assertTrue(noneMissing.isEmpty())
     }
 }

@@ -53,6 +53,10 @@ class RotationPrefs(context: Context) {
         get() = prefs.getInt(KEY_BUBBLE_Y, -1)
         set(value) = prefs.edit().putInt(KEY_BUBBLE_Y, value).apply()
 
+    var hasPromptedPermissionSetup: Boolean
+        get() = prefs.getBoolean(KEY_HAS_PROMPTED_PERMISSION_SETUP, false)
+        set(value) = prefs.edit().putBoolean(KEY_HAS_PROMPTED_PERMISSION_SETUP, value).apply()
+
     var hasSavedSystemState: Boolean
         get() = prefs.getBoolean(KEY_HAS_SAVED_SYSTEM_STATE, false)
         private set(value) = prefs.edit().putBoolean(KEY_HAS_SAVED_SYSTEM_STATE, value).apply()
@@ -100,6 +104,7 @@ class RotationPrefs(context: Context) {
         const val KEY_SHOW_FLOATING_BUBBLE = "show_floating_bubble"
         const val KEY_BUBBLE_X = "bubble_x"
         const val KEY_BUBBLE_Y = "bubble_y"
+        private const val KEY_HAS_PROMPTED_PERMISSION_SETUP = "has_prompted_permission_setup"
         private const val KEY_HAS_SAVED_SYSTEM_STATE = "has_saved_system_state"
         private const val KEY_SAVED_AUTO_ROTATE = "saved_auto_rotate"
         private const val KEY_SAVED_USER_ROTATION = "saved_user_rotation"

@@ -380,6 +380,18 @@
                         android:textSize="12sp" />
                 </LinearLayout>
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_enable_all_perms"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/btn_enable_all_perms"
+                    android:textSize="13sp"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_guard_on"
+                    app:iconGravity="textStart"
+                    app:iconSize="18dp" />
+
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

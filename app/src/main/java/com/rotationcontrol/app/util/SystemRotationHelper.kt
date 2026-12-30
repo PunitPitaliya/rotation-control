@@ -12,7 +12,9 @@ object SystemRotationHelper {
     fun getCurrentSurfaceRotation(context: Context): Int {
         return try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                context.display?.rotation ?: fallbackDisplayRotation(context)
+                @Suppress("UNNECESSARY_SAFE_CALL")
+                val display = context.display
+                display?.rotation ?: fallbackDisplayRotation(context)
             } else {
                 fallbackDisplayRotation(context)
             }
