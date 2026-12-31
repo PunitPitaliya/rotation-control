@@ -11,6 +11,7 @@ import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -85,8 +86,7 @@ class OverlayController(
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                 WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
-                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
-                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
@@ -95,7 +95,7 @@ class OverlayController(
             screenOrientation = targetOrientation
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 layoutInDisplayCutoutMode =
-                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT
             }
         }
 
@@ -303,10 +303,15 @@ class OverlayController(
         val root = bubbleRoot ?: return
         val params = bubbleParams ?: return
         val (w, h) = getScreenSize()
+        val (safeLeft, safeTop, safeRight, safeBottom) = getSafeInsets()
         val estWidth = if (isBubbleExpanded) dpToPx(296) else dpToPx(48)
         val estHeight = dpToPx(52)
-        params.x = params.x.coerceIn(dpToPx(6), (w - estWidth - dpToPx(6)).coerceAtLeast(dpToPx(6)))
-        params.y = params.y.coerceIn(dpToPx(36), (h - estHeight - dpToPx(36)).coerceAtLeast(dpToPx(36)))
+        val minX = safeLeft + dpToPx(6)
+        val maxX = (w - safeRight - estWidth - dpToPx(6)).coerceAtLeast(minX)
+        val minY = safeTop + dpToPx(8)
+        val maxY = (h - safeBottom - estHeight - dpToPx(8)).coerceAtLeast(minY)
+        params.x = params.x.coerceIn(minX, maxX)
+        params.y = params.y.coerceIn(minY, maxY)
         try {
             windowManager.updateViewLayout(root, params)
         } catch (_: Exception) {
@@ -343,6 +348,19 @@ class OverlayController(
             val dm = DisplayMetrics()
             windowManager.defaultDisplay.getMetrics(dm)
             dm.widthPixels to dm.heightPixels
+        }
+    }
+
+    private data class SafeInsets(val left: Int, val top: Int, val right: Int, val bottom: Int)
+
+    private fun getSafeInsets(): SafeInsets {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val insets = windowManager.currentWindowMetrics.windowInsets.getInsetsIgnoringVisibility(
+                WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()
+            )
+            SafeInsets(insets.left, insets.top, insets.right, insets.bottom)
+        } else {
+            SafeInsets(0, dpToPx(24), 0, dpToPx(48))
         }
     }
 
